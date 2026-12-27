@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
 <body>
- "imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.mind;"       
 <a-scene mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.mind;"
          xr-mode-ui="enabled: false"
          device-orientation-permission-ui="enabled: false">
@@ -21,20 +21,16 @@
 </a-scene>
 
 <div style="position:fixed; bottom:0; left:0; right:0; z-index:10;
-            background:white; padding:12px; text-align:center;
-            font-family:sans-serif">
-  <p id="q">Point at your book, then press Start.</p>
+            background:white; padding:12px; text-align:center">
+  <p id="q">Point at the card, then press Start.</p>
   <p id="info"></p>
   <button id="ask">Start</button>
   <button id="mic">🎤 Answer</button>
 </div>
 
 <script>
-const questions = [
-  "Tell me about yourself.",
-  "Why did you choose AI and ML?",
-  "Describe a problem you solved."
-];
+const questions = ["Tell me about yourself.",
+  "Why did you choose AI and ML?", "Describe a problem you solved."];
 let i = 0, words = 0, report = [], rec;
 const get = (id) => document.getElementById(id);
 
@@ -72,12 +68,8 @@ if (SR) {
     words = e.results[0][0].transcript.trim().split(/\s+/).length;
     get("info").textContent = "Heard " + words + " words";
   };
-  get("mic").onclick = () => {
-    speechSynthesis.cancel();
-    rec.start();
-  };
+  get("mic").onclick = () => { speechSynthesis.cancel(); rec.start(); };
 } else {
-  get("mic").textContent = "Speech not supported";
   get("mic").disabled = true;
 }
 </script>

@@ -7,14 +7,51 @@
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
 <body>
-
+<a-scene mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.mind;"
+         xr-mode-ui="enabled: false"
+         device-orientation-permission-ui="enabled: false">
   <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
   <a-entity mindar-image-target="targetIndex: 0">
-    <a-sphere radius="0.3" color="#c68642" position="0 0 0.3"></a-sphere>
-    <a-sphere radius="0.04" color="black" position="-0.1 0.08 0.59"></a-sphere>
-    <a-sphere radius="0.04" color="black" position="0.1 0.08 0.59"></a-sphere>
-    <a-box id="mouth" width="0.18" height="0.03" depth="0.02"
-           color="#a33" position="0 -0.11 0.59"></a-box>
+
+    <!-- room -->
+    <a-plane width="2" height="1.8" color="#dbe4ee" position="0 0.05 0"></a-plane>
+    <a-box width="2" height="0.04" depth="0.9" color="#8d6e63" position="0 -0.87 0.45"></a-box>
+    <a-plane width="0.45" height="0.35" color="#90caf9" position="-0.65 0.45 0.01"></a-plane>
+    <a-circle radius="0.13" color="white" position="0.65 0.6 0.01"></a-circle>
+    <a-box width="0.015" height="0.09" depth="0.01" color="black" position="0.65 0.64 0.02"></a-box>
+
+    <!-- chair and body -->
+    <a-box width="0.6" height="0.7" depth="0.05" color="#37474f" position="0 -0.2 0.06"></a-box>
+    <a-cylinder radius="0.2" height="0.55" color="#1e3a8a" position="0 -0.12 0.25"></a-cylinder>
+    <a-box width="0.07" height="0.3" depth="0.02" color="#b91c1c" position="0 0 0.46"></a-box>
+    <a-cylinder radius="0.06" height="0.12" color="#c68642" position="0 0.19 0.25"></a-cylinder>
+    <a-cylinder radius="0.06" height="0.45" color="#1e3a8a" position="-0.25 -0.1 0.3" rotation="-25 0 -12"></a-cylinder>
+    <a-cylinder radius="0.06" height="0.45" color="#1e3a8a" position="0.25 -0.1 0.3" rotation="-25 0 12"></a-cylinder>
+    <a-sphere radius="0.065" color="#c68642" position="-0.3 -0.3 0.45"></a-sphere>
+    <a-sphere radius="0.065" color="#c68642" position="0.3 -0.3 0.45"></a-sphere>
+    <a-cylinder radius="0.08" height="0.45" color="#111827" position="-0.12 -0.62 0.28"></a-cylinder>
+    <a-cylinder radius="0.08" height="0.45" color="#111827" position="0.12 -0.62 0.28"></a-cylinder>
+
+    <!-- desk -->
+    <a-box width="1.1" height="0.06" depth="0.35" color="#a1662f" position="0 -0.39 0.55"></a-box>
+    <a-box width="0.06" height="0.44" depth="0.06" color="#5d3a1a" position="-0.5 -0.63 0.68"></a-box>
+    <a-box width="0.06" height="0.44" depth="0.06" color="#5d3a1a" position="0.5 -0.63 0.68"></a-box>
+    <a-box width="0.22" height="0.01" depth="0.16" color="white" position="0 -0.355 0.58"></a-box>
+
+    <!-- head -->
+    <a-entity position="0 0.42 0.25">
+      <a-entity id="head">
+        <a-sphere radius="0.2" color="#c68642"></a-sphere>
+        <a-sphere radius="0.205" color="#1f1410" theta-length="60"></a-sphere>
+        <a-sphere radius="0.028" color="black" position="-0.07 0.04 0.19"></a-sphere>
+        <a-sphere radius="0.028" color="black" position="0.07 0.04 0.19"></a-sphere>
+        <a-box id="mouth" width="0.11" height="0.02" depth="0.02"
+               color="#a33" position="0 -0.08 0.19"></a-box>
+        <a-torus id="smile" arc="180" radius="0.055" radius-tubular="0.01"
+                 color="#a33" position="0 -0.06 0.195" rotation="0 0 180"
+                 visible="false"></a-torus>
+      </a-entity>
+    </a-entity>
   </a-entity>
 </a-scene>
 
